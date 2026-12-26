@@ -1,0 +1,5 @@
+// open the tray menu of our own process, photograph it, then close it
+#include <windows.h>
+#include <stdio.h>
+int main(void){ SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2); HWND h=FindWindowW(L"PlasmaLabHost",0),m=0; DWORD a,b; GetWindowThreadProcessId(h,&a); PostMessageW(h,WM_APP+1,1,WM_LBUTTONUP); for(int i=0;i<40&&!m;i++){ Sleep(50); for(HWND k=0;(k=FindWindowExW(0,k,L"#32768",0))!=0;){ GetWindowThreadProcessId(k,&b); if(a==b&&IsWindowVisible(k))m=k; } } if(!m){ puts("no menu"); return 1; } Sleep(400);
+ RECT r; GetWindowRect(m,&r); int w=r.right-r.left,t=r.bottom-r.top; HDC s=GetDC(0),d=CreateCompatibleDC(s); BITMAPINFO bi={{sizeof(BITMAPINFOHEADER),w,-t,1,32}}; void*q; SelectObject(d,CreateDIBSection(s,&bi,0,&q,0,0)); PrintWindow(m,d,2); GdiFlush(); BITMAPFILEHEADER f={0x4d42,54+w*t*4,0,0,54}; FILE*o=fopen("build/menu.bmp","wb"); fwrite(&f,14,1,o); fwrite(&bi.bmiHeader,40,1,o); fwrite(q,4,w*t,o); fclose(o); PostMessageW(h,WM_CANCELMODE,0,0); printf("menu %dx%d\n",w,t); }

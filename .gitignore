@@ -1,0 +1,4 @@
+build/
+*.exe
+*.obj
+icon_positions_backup.txt

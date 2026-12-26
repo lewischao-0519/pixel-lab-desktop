@@ -1,0 +1,3 @@
+#include <windows.h>
+#include <stdio.h>
+int main(int c,char**v){ SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2); HWND p=FindWindowW(L"Progman",0); RECT r; GetWindowRect(p,&r); int w=r.right-r.left,h=r.bottom-r.top; HDC s=GetDC(0),d=CreateCompatibleDC(s); BITMAPINFO b={{sizeof(BITMAPINFOHEADER),w,-h,1,32}}; void*q; HBITMAP m=CreateDIBSection(s,&b,0,&q,0,0); SelectObject(d,m); BOOL ok=PrintWindow(p,d,2); GdiFlush(); BITMAPFILEHEADER f={0x4d42,54+w*h*4,0,0,54}; FILE*o=fopen(v[1],"wb"); fwrite(&f,14,1,o); fwrite(&b.bmiHeader,40,1,o); fwrite(q,4,w*h,o); fclose(o); printf("print %d %dx%d\n",ok,w,h); }
