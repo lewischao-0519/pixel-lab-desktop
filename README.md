@@ -48,6 +48,8 @@
 bash build.sh
 ```
 
+每次推送也會由 [GitHub Actions](.github/workflows/build.yml) 從原始碼自動編譯。
+
 不用安裝到桌面也能輸出預覽圖，參數依序是檔名、場景編號、影格數：
 
 ```sh
@@ -61,6 +63,7 @@ bash tools/t.sh "preview 0 60"
 | `src/main.c` | 視窗、系統匣、桌面圖示、排程 |
 | `src/engine.c` | 共用引擎：櫃子、貓、粒子、滑鼠互動 |
 | `src/gfx.c` | 像素繪圖與調色盤 |
+| `src/app.rc` | 產品名稱與版本 |
 | `src/lab.c` `src/tele.c` `src/super.c` `src/nuke.c` | 四個場景 |
 | `tools/` | 預覽、量測與除錯小工具 |
 | `attic/` | 舊版的電漿實驗室場景，未編入程式 |
@@ -68,6 +71,32 @@ bash tools/t.sh "preview 0 60"
 ## 限制
 
 只在一台 Windows 11、2560×1600、縮放 150% 的電腦上測試過。櫃子的格子會依圖示間距計算，但其他解析度、多螢幕或不同圖示數量可能需要調整。
+
+## 移除
+
+1. 在系統匣選單按「還原圖示原本位置」，圖示會回到收納前的地方。
+2. 如果開過「開機時自動啟動」，再按一次取消勾選。
+3. 按「結束」，然後刪除 `PlasmaLab.exe` 和同一個資料夾裡的 `icon_positions_backup.txt`。
+4. 程式會在登錄檔記住上次的場景，想清乾淨可以刪除 `HKEY_CURRENT_USER\Software\PlasmaLab`。
+
+*To uninstall: restore the icons and turn off autostart from the tray menu, quit, then delete the exe, `icon_positions_backup.txt` and the registry key above.*
+
+## 隱私 / Privacy
+
+程式沒有連網功能，不會收集或傳送任何資料。圖示位置的備份只存在你自己的電腦上，裡面會有桌面圖示的名稱，請不要隨意分享那個檔案。
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+## 簽章政策 / Code signing policy
+
+目前發布的執行檔**還沒有數位簽章**，正準備向 [SignPath Foundation](https://signpath.org/) 申請。
+
+*Releases are not signed yet. We are preparing an application to SignPath Foundation; the policy below will apply to signed releases.*
+
+- Planned provider: free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
+- Committers and reviewers: [lewischao-0519](https://github.com/lewischao-0519)
+- Approvers: [lewischao-0519](https://github.com/lewischao-0519)
+- Signed binaries will be built only by [GitHub Actions](.github/workflows/build.yml) from the source in this repository, and every release will be approved manually.
 
 ## 授權
 

@@ -1,0 +1,41 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build
+        shell: bash
+        run: bash build.sh
+      - name: Check version metadata
+        shell: pwsh
+        run: |
+          $v = (Get-Item PlasmaLab.exe).VersionInfo
+          $v | Format-List ProductName, ProductVersion, FileVersion
+          if ($v.ProductName -ne 'Pixel Lab Desktop') { throw 'Product name is missing' }
+          if ($v.ProductVersion -ne $v.FileVersion) { throw 'Versions do not match' }
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $want = [version]($env:GITHUB_REF_NAME.TrimStart('v'))
+            $have = [version]$v.ProductVersion
+            if ($want.Major -ne $have.Major -or $want.Minor -ne $have.Minor -or [Math]::Max($want.Build, 0) -ne $have.Build) { throw "Tag $env:GITHUB_REF_NAME does not match version $have" }
+          }
+          Get-FileHash PlasmaLab.exe -Algorithm SHA256 | Format-List Hash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PlasmaLab
+          path: PlasmaLab.exe
+          if-no-files-found: error
