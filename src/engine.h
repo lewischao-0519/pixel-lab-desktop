@@ -42,7 +42,8 @@ void scene_draw(void);
 int  scene_palette(u32*out);
 void scene_do(int id);
 #define LV(l,c) ((l)*40+(c))
-void seated(int x,const u8*hair,const u8*shirt,int typing,int look); // someone at a desk, seen from behind
+void seated(int x,const u8*hair,const u8*shirt,int typing,int look,int style); // someone at a desk, seen from behind
+void limb(int x0,int y0,int x1,int y1,int w0,int w1,const u8*c,int in); // tapered sleeve or leg, c = shade, base, light
 void say(int x,int y,const char*s);   // speech bubble
 void window_frame(int x0,int y0,int x1,int y1,int nm,const int*mull);
 void monitor(int x,int y,int w,int h,int foot);

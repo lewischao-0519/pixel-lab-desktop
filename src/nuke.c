@@ -77,10 +77,8 @@ static void console(void){ shadow(372,345,190,6); int a=206,b=540; for(int y=230
  rect(502,261,522,267,N(R3)); hl(502,522,261,N(R4)); hl(502,522,268,N(K)); vl(501,261,267,N(K)); vl(523,261,267,N(K)); disc(512,264,2.4f,N(T1)); px(512,264,N(R2));
  rect(477,257,494,267,N(Y3)); hl(477,494,257,N(Y4)); hl(477,494,268,N(K)); vl(476,257,267,N(K)); vl(495,257,267,N(K)); rect(479,259,486,264,N(T1)); hl(481,490,254,N(S3)); vl(481,254,256,N(S3)); vl(490,254,256,N(S3)); rect(489,260,491,262,N(S2));
  rect(233,264,261,267,N(PK)); hl(233,261,264,N(WH)); hl(233,261,268,N(K)); rect(233,256,261,257,N(PK)); vl(232,256,267,N(K)); vl(262,256,267,N(K)); rect(233,258,261,263,N(R1)); rect(284,259,290,267,N(B2)); vl(285,260,266,N(B3)); hl(284,290,259,N(B4)); hl(285,289,260,N(C1)); px(291,262,N(B2));px(291,264,N(B2)); }
-static void things(void){ // hazmat suit on a stand
- int x=184; shadow(x,346,16,4); vl(x,262,344,N(S4)); rect(x-9,344,x+9,346,N(S3)); for(int y=286;y<344;y++){ int w=y<292?6+(y-286):y<318?12:12-(y>334); if(y<318)hl(x-w,x+w,y,N(Y3)); else { hl(x-w,x-2,y,N(Y3)); hl(x+2,x+w,y,N(Y3)); vl(x-1,y,y,N(Y1)); } hl(x-w,x-w+2,y,N(Y4)); hl(x+w-2,x+w,y,N(Y2)); px(x-w-1,y,N(K)); px(x+w+1,y,N(K)); } for(int s=-1;s<=1;s+=2){ rect(x+s*15-2,292,x+s*15+2,320,N(s<0?Y3:Y2)); vl(x+s*18,292,320,N(K)); rect(x+s*15-2,320,x+s*15+2,324,N(S2)); } rect(x-11,339,x-2,344,N(S2)); rect(x+2,339,x+11,344,N(S2)); vl(x,288,317,N(Y1)); disc(x+6,300,3,N(K)); disc(x+6,300,2,N(P2)); hl(x-12,x+12,312,N(Y1)); disc(x,274,12,N(K)); disc(x,274,11,N(Y3)); disc(x-3,270,5,N(Y4));
- // drum
- x=617; shadow(x,346,18,4); vcyl(x-13,302,x+13,344,YL,4); for(int i=0;i<3;i++){ hl(x-13,x+13,302+i*21,N(Y1)); hl(x-13,x+13,303+i*21-(i==2)*2,N(Y4)); } ell(x,301,14,3,N(K)); trefoil(x,324,9,N(K));
+static void things(void){ int x=617; // drum
+ shadow(x,346,18,4); vcyl(x-13,302,x+13,344,YL,4); for(int i=0;i<3;i++){ hl(x-13,x+13,302+i*21,N(Y1)); hl(x-13,x+13,303+i*21-(i==2)*2,N(Y4)); } ell(x,301,14,3,N(K)); trefoil(x,324,9,N(K));
  pedestal(580); }
 static void wall(void){ int x=92; box(x,44,x+50,98,N(T1),N(K)); rect(x+2,46,x+48,82,N(B1)); for(int i=0;i<18;i++){ hl(x+25-i,x+25+i,50+i,N(i<5?B4:i<11?B3:B2)); } vl(x+25,48,80,N(WH)); disc(x+25,50,1.6f,N(Y4)); for(int i=0;i<3;i++){ circ(x+25,70,4.f+i*4,N(B3)); } text(x+6,85,"CHERENKOV",N(B2)); hl(x+8,x+42,93,N(T2));
  box(x-2,108,x+52,130,N(G2),N(K)); text(x+5,111,"DAYS SAFE",N(WH)); rect(x+14,118,x+36,127,E(K));
@@ -135,13 +133,22 @@ static void d_panel(void){ static const char*nm[]={"FLUX","TEMP","FLOW","PH","RO
  for(int i=0;i<4;i++){ int h=(int)(lift*15)-(i&1); if(h<0)h=0; rect(389+i*9,251-h,392+i*9,251,E(scram>0?R4:B4)); hl(388+i*9,393+i*9,251-h,E(WH)); }
  for(int i=0;i<45;i++){ int a=253-chart[i],b=253-chart[i+1]; vl(435+i,a<b?a:b,a<b?b:a,N(R3)); }
  for(int j=0;j<3;j++)for(int i=0;i<6;i++){ u32 h=hash(i*5+j*77+(int)(T*.9f+j)); if(scram>0?(((int)(T*5)+i+j)&1):(h&3)==0)rect(491+i*9,234+j*6,495+i*9,236+j*6,E(scram>0?R4:(h>>4&1)?Y4:G4)); } }
+static void d_suit(void){ int x=184,w; static const u8 c[]={Y2,Y3,Y4},g[]={S1,S2,S4}; shadow(x,346,15,4); // loose coverall with a sealed hood
+ for(int s=-1;s<=1;s+=2){ limb(x+s*6,311,x+s*6,335,5,5,c,0); hl(x+s*6-5,x+s*6+5,335,N(Y1)); limb(x+s*6,336,x+s*6,342,4,5,g,0); rect(x+s*6-5,343,x+s*6+5,345,N(K)); }
+ for(int y=282;y<=315;y++){ w=y<287?8+(y-282):y<300?12:y<309?11:12; hl(x-w,x+w,y,N(Y3)); hl(x-w,x-w+3,y,N(Y4)); hl(x+w-3,x+w,y,N(Y2)); px(x-w-1,y,N(K)); px(x+w+1,y,N(K)); } vl(x,315,334,N(K)); vl(x,286,314,N(Y1)); vl(x+1,286,314,N(S5)); hl(x-11,x+11,307,N(Y1)); hl(x-11,x+11,308,N(S2)); rect(x-2,306,x+2,309,N(S5)); px(x,308,N(K));
+ rect(x-9,292,x-4,298,N(WH)); hl(x-8,x-5,294,N(S5)); hl(x-8,x-6,296,N(S5)); disc(x+6,295,3.4f,N(K)); disc(x+6,295,2.4f,N(P2)); px(x+5,294,N(P4));
+ for(int s=-1;s<=1;s+=2){ if(s>0&&suit>0){ int o=((int)(T*6)&1)*2; limb(x+13,293,x+19,283,3,3,c,0); limb(x+19,282,x+19+o,272,3,3,c,0); hl(x+16+o,x+22+o,271,N(Y1)); limb(x+19+o,270,x+19+o,264,3,3,g,0); hl(x+17+o,x+21+o,263,N(K)); vl(x+18+o,264,266,N(K)); vl(x+20+o,264,266,N(K)); }
+  else { limb(x+s*13,287,x+s*15,301,2,3,c,-s); limb(x+s*15,302,x+s*15,314,3,3,c,0); hl(x+s*15-3,x+s*15+3,314,N(Y1)); limb(x+s*15,315,x+s*15,321,3,2,g,0); hl(x+s*15-2,x+s*15+2,322,N(K)); } }
+ for(int y=261;y<=285;y++){ w=y<272?(int)sqrtf(100.f-(271-y)*(271-y)*.95f)+1:y<280?11:11-(y-279)/2; hl(x-w,x+w,y,N(Y3)); hl(x-w,x-w+3,y,N(Y4)); hl(x+w-3,x+w,y,N(Y2)); px(x-w-1,y,N(K)); px(x+w+1,y,N(K)); } hl(x-3,x+3,260,N(K)); hl(x-8,x+8,286,N(Y1));
+ rect(x-8,266,x+8,275,N(K)); rect(x-7,265,x+7,276,N(K)); rect(x-7,267,x+7,274,E(suit>0?G3:S1)); hl(x-6,x+6,266,E(suit>0?G3:S1)); hl(x-6,x+6,275,E(suit>0?G3:S1)); if(suit>0){ rect(x-4,268,x-3,270,E(WH)); rect(x+3,268,x+4,270,E(WH)); hl(x-2,x+2,273,E(WH)); say(192,248,"HI!"); } else { line(x-6,271,x-2,267,E(B3)); line(x-5,272,x-3,270,E(B2)); }
+ disc(x,280,3.6f,N(K)); disc(x,280,2.6f,N(S4)); hl(x-1,x+1,279,N(S6)); hl(x-1,x+1,281,N(S2)); }
 static void draw(void){ d_pool(); d_panel();
  { int o=ring>0?((int)(T*22)&1)*2-1:0; rect(501+o,256-(ring>0?2:0),523+o,258-(ring>0?2:0),N(R3)); hl(501+o,523+o,256-(ring>0?2:0),N(R4)); rect(501+o,259-(ring>0?2:0),504+o,259,N(R2)); rect(520+o,259-(ring>0?2:0),523+o,259,N(R2)); if(ring>0)say(506,240,((int)(ring*2)&1)?"RING!":"RING RING"); }
  for(int i=0;i<donuts;i++){ int x=237+i*5; ell(x,260,2.4f,2,N(i&1?PK:C1+0)); px(x,260,N(K)); px(x-1,259,N(i&1?WH:Y4)); }
  { int n=gg>0?(hash(frame)&1):(hash((int)(T*5))&7)==0; px(482+(n?2:0),261,N(R3)); px(482,262,N(R3)); px(490,261,E(n?R4:R1)); if(gg>0){ text(478,246,n?"TIK":"  TIK",E(Y4)); } }
- { int x=184,y=274; ell(x,y+1,8,6,N(K)); ell(x,y+1,7,5,E(suit>0?G3:S1)); if(suit>0){ rect(x-4,y-1,x-3,y+1,E(WH)); rect(x+3,y-1,x+4,y+1,E(WH)); hl(x-2,x+2,y+4,E(WH)); int o=(int)(T*8)&1; rect(x+16,284-o*3,x+20,294,N(Y3)); say(192,250,"HI!"); } else { line(x-5,y+3,x-1,y-2,E(B3)); px(x-4,y+3,E(B4)); } }
+ d_suit();
  if(goo>0){ ell(617,300,12,2.2f,E(G3)); for(int i=0;i<4;i++){ int k=(int)(T*5+i*3)%6; circ(608+i*6,300-k/2,1.f+(k&1),E(G4)); } for(int i=0;i<3;i++)vl(607+i*8,302,304+(int)((4-goo)*4)+i*2,E(G3)); }
- seated(333,DK,ST+3,1,mant>0?-1:0); if(mant>0){ static const char*q[]={"ALL NOMINAL","SO BLUE...","WHO ATE IT?","NOT AGAIN!","3.6 ROENTGEN","NICE GLOW"}; say(342,226,scram>0?"NOT AGAIN!":q[quip%6]); }
+ seated(333,DK,ST+3,1,mant>0?-1:0,2); if(mant>0){ static const char*q[]={"ALL NOMINAL","SO BLUE...","WHO ATE IT?","NOT AGAIN!","3.6 ROENTGEN","NICE GLOW"}; say(342,226,scram>0?"NOT AGAIN!":q[quip%6]); }
  if((int)(T*2.2f)%3==0)emit(P_STEAM,285+rnd()*4,256,(rnd()-.5f)*3,-7,.8f,3); d_button(580); }
 static const u8 app[4]={C1,C1,C2,C3}, file[4]={Y1,Y1,Y2,Y3};
 const Scene s_nuke={enter,paint,draw,act,step,hit,pal,hot,LEN(hot),app,file};
